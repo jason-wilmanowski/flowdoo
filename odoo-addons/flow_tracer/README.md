@@ -40,6 +40,17 @@ implementation that executes and the field values that change, and returns the t
 
    Odoo logs `unknown option 'flow_tracer_enabled' ... stored as-is` at startup. That is
    expected: the option belongs to this addon, not to Odoo core.
+
+   Optional: values of passwords, tokens and similar credentials are masked by default.
+   To mask more fields and parameters, list further name parts in the same section:
+
+   ```ini
+   flow_tracer_masked_fields = email,phone
+   ```
+
+   Every field or parameter whose name contains one of these parts is replaced by `***`.
+   See [Sensitive values](../../docs/trace-format.md#sensitive-values) for the defaults
+   and the limits.
 4. Restart Odoo.
 
 The addon has no models, views or access rules: traces are not stored in Odoo (the backend
