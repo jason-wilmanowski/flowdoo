@@ -39,7 +39,6 @@ left out on purpose is listed under [Known limits](#known-limits).
 |---|---|
 | Odoo 19.0 Community only | Other versions are refused at connection |
 | Development databases only | Runs execute real business logic; use a neutralised database |
-| Addon tests not in CI | CI runs no Odoo. The tests of both addons and the reference trace run locally against Odoo 19 |
 | Masking checks names only | A secret inside a free text, such as a note, is not recognised; Odoo's own log is not touched |
 | Direct SQL is a heuristic | `flow_tracer_mcp` sees writes through `Cursor.execute` only |
 | Benefit of the MCP server | In benchmarks it helped on hard problems across many modules, not on easy tasks, where it costs tokens. Load it for debugging complex flows |
@@ -347,6 +346,7 @@ Every pull request runs:
 | frontend | lint (ESLint, stylelint, Prettier), typecheck, Vitest, build |
 | frontend generated types | regenerated from `shared/schemas` and the backend's OpenAPI, no diff |
 | MCP server | ruff, mypy (strict) and its tests, which need no Odoo |
+| Odoo addons | ruff, then both addons installed in Odoo 19 (`sale_stock` with demo data) and their tests, including the reference trace of `sale.order.action_confirm` |
 
 ## MCP server
 

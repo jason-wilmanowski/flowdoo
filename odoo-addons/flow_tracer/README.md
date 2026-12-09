@@ -135,3 +135,6 @@ The reference test for `sale.order.action_confirm` runs only in databases with
 `odoo -d odoo_trace --with-demo -i sale_stock,flow_tracer --stop-after-init`.
 
 Lint (uses `odoo-addons/ruff.toml`): `ruff check odoo-addons && ruff format --check odoo-addons`.
+
+CI runs the lint and the tests of both addons in a database with `sale_stock` and demo data,
+so the reference test is not skipped there.
