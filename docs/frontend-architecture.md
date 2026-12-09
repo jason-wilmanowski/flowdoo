@@ -63,7 +63,9 @@ sequenceDiagram
 ```
 
 - **Stores** (`stores/`): `connection` (`/odoo/status`), `traceList`, `currentTrace`
-  (load with abort, synchronous start of a run), `replay` (cursor, playing, speed).
+  (load with abort, synchronous start of a run), `replay` (cursor, playing, speed),
+  `registry` (overview) and `overrides` (hook points of the selected step, cached per method,
+  loaded only while the section is open).
   `createAppStores(source)` creates and wires one set for a data source. Every store has a
   `phase` (`idle | loading | ready | error`) and an `error: AppError | null`, so each view
   can render loading, empty and error states the same way.
