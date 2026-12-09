@@ -35,4 +35,4 @@ odoo -d <throwaway db> -i flow_tracer_mcp --test-enable --test-tags /flow_tracer
   --stop-after-init --http-port=8079
 ```
 
-They need a running Odoo 19 and are not part of CI.
+They need a running Odoo 19. CI runs them together with those of `flow_tracer`.
