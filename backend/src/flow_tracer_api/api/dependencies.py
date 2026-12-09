@@ -19,6 +19,7 @@ from flow_tracer_api.services.common.payload_validation import SchemaPayloadVali
 from flow_tracer_api.services.common.ports import OdooGateway, TracePayloadValidator
 from flow_tracer_api.services.entrypoint_service import EntrypointService
 from flow_tracer_api.services.odoo_connection_service import OdooConnectionService
+from flow_tracer_api.services.override_service import OverrideService
 from flow_tracer_api.services.registry_service import RegistryService
 
 SettingsDep = Annotated[Settings, Depends(get_settings)]
@@ -91,6 +92,13 @@ def get_entrypoint_service(client: OdooClientDep) -> EntrypointService:
 
 
 EntrypointServiceDep = Annotated[EntrypointService, Depends(get_entrypoint_service)]
+
+
+def get_override_service(client: OdooClientDep) -> OverrideService:
+    return OverrideService(client)
+
+
+OverrideServiceDep = Annotated[OverrideService, Depends(get_override_service)]
 
 
 def get_registry_service(client: OdooClientDep) -> RegistryService:

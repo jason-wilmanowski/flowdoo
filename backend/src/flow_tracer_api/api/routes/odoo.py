@@ -5,11 +5,13 @@ from fastapi import APIRouter, HTTPException, status
 from flow_tracer_api.api.dependencies import (
     EntrypointServiceDep,
     OdooConnectionServiceDep,
+    OverrideServiceDep,
     RegistryServiceDep,
 )
 from flow_tracer_api.api.schemas import error_responses
 from flow_tracer_api.schemas import (
     EntrypointSignature,
+    MethodOverrides,
     ModelDetail,
     ModelList,
     OdooConnectionStatus,
@@ -57,6 +59,30 @@ async def describe_entrypoint(
 ) -> EntrypointSignature:
     try:
         return await service.describe(model, method)
+    except ServiceError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
+
+
+@router.get(
+    "/overrides/{model}/{method}",
+    summary="List the overrides of a method along the MRO",
+    description=(
+        "Every class in the MRO of `model` that defines `method`, most derived first: the "
+        "module, file and line, and whether it references `super()` (a heuristic). "
+        "`position` uses the same numbering as `mro_position` in a trace. Private methods "
+        "are included."
+    ),
+    responses=error_responses(
+        status.HTTP_400_BAD_REQUEST,
+        status.HTTP_403_FORBIDDEN,
+        status.HTTP_404_NOT_FOUND,
+        status.HTTP_502_BAD_GATEWAY,
+        status.HTTP_503_SERVICE_UNAVAILABLE,
+    ),
+)
+async def list_overrides(model: str, method: str, service: OverrideServiceDep) -> MethodOverrides:
+    try:
+        return await service.list_overrides(model, method)
     except ServiceError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
 

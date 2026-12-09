@@ -122,3 +122,36 @@ async def test_entrypoint_signature_endpoint_passes_404_on() -> None:
 
     assert response.status_code == 404
     assert response.json() == {"detail": "The method 'res.partner.nope' does not exist"}
+
+
+async def test_overrides_endpoint() -> None:
+    from tests.unit.test_override_service import OVERRIDES, _client
+
+    settings = _settings(**CONFIGURED)
+    app = create_app(settings)
+    app.dependency_overrides[get_settings] = lambda: settings
+    app.dependency_overrides[get_odoo_client] = lambda: _client()
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        response = await client.get("/odoo/overrides/res.partner/write")
+
+    assert response.status_code == 200
+    assert response.json() == OVERRIDES
+
+
+async def test_overrides_endpoint_passes_404_on() -> None:
+    from flow_tracer_api.integrations.odoo import OdooCallError
+    from tests.unit.test_override_service import _client
+
+    settings = _settings(**CONFIGURED)
+    app = create_app(settings)
+    app.dependency_overrides[get_settings] = lambda: settings
+    app.dependency_overrides[get_odoo_client] = lambda: _client(
+        error=OdooCallError("The method 'res.partner.nope' does not exist", 404)
+    )
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        response = await client.get("/odoo/overrides/res.partner/nope")
+
+    assert response.status_code == 404
+    assert response.json() == {"detail": "The method 'res.partner.nope' does not exist"}

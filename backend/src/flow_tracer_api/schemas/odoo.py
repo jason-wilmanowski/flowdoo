@@ -100,3 +100,29 @@ class EntrypointSignature(BaseModel):
     # First line of the docstring.
     summary: str | None
     parameters: list[EntrypointParameter]
+
+
+class MethodImplementation(BaseModel):
+    """One class in the MRO that defines the method: a place to hook in."""
+
+    model_config = ConfigDict(frozen=True)
+
+    # Same numbering as mro_position in a trace: 0 is the most derived implementation.
+    position: int
+    # Addon that defines it; None for Odoo core (BaseModel).
+    module: str | None
+    # Relative to the addon's directory or to Odoo's source root, e.g. sale/models/sale_order.py.
+    file: str | None
+    line: int | None
+    # Heuristic: super is referenced in the body; the call may still be conditional.
+    calls_super: bool | None
+
+
+class MethodOverrides(BaseModel):
+    """Every implementation of a method along the MRO, most derived first."""
+
+    model_config = ConfigDict(frozen=True)
+
+    model: str
+    method: str
+    implementations: list[MethodImplementation]

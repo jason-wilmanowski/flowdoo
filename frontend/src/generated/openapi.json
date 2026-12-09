@@ -145,6 +145,95 @@
         "title": "HealthResponse",
         "type": "object"
       },
+      "MethodImplementation": {
+        "description": "One class in the MRO that defines the method: a place to hook in.",
+        "properties": {
+          "calls_super": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calls Super"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File"
+          },
+          "line": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line"
+          },
+          "module": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Module"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "position",
+          "module",
+          "file",
+          "line",
+          "calls_super"
+        ],
+        "title": "MethodImplementation",
+        "type": "object"
+      },
+      "MethodOverrides": {
+        "description": "Every implementation of a method along the MRO, most derived first.",
+        "properties": {
+          "implementations": {
+            "items": {
+              "$ref": "#/components/schemas/MethodImplementation"
+            },
+            "title": "Implementations",
+            "type": "array"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model",
+          "method",
+          "implementations"
+        ],
+        "title": "MethodOverrides",
+        "type": "object"
+      },
       "ModelDetail": {
         "description": "One model in detail.",
         "properties": {
@@ -1210,6 +1299,108 @@
           }
         },
         "summary": "Describe one model and its fields",
+        "tags": [
+          "odoo"
+        ]
+      }
+    },
+    "/odoo/overrides/{model}/{method}": {
+      "get": {
+        "description": "Every class in the MRO of `model` that defines `method`, most derived first: the module, file and line, and whether it references `super()` (a heuristic). `position` uses the same numbering as `mro_position` in a trace. Private methods are included.",
+        "operationId": "list_overrides_odoo_overrides__model___method__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "title": "Model",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "method",
+            "required": true,
+            "schema": {
+              "title": "Method",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MethodOverrides"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "List the overrides of a method along the MRO",
         "tags": [
           "odoo"
         ]
