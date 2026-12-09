@@ -44,6 +44,11 @@ describe("api client: requests", () => {
       (c: ReturnType<typeof createApiClient>) => c.describeEntrypoint("res.partner", "write"),
       "/odoo/entrypoints/res.partner/write",
     ],
+    [
+      "listOverrides",
+      (c: ReturnType<typeof createApiClient>) => c.listOverrides("res.partner", "_compute_x"),
+      "/odoo/overrides/res.partner/_compute_x",
+    ],
     ["listModels", (c: ReturnType<typeof createApiClient>) => c.listModels(), "/odoo/models"],
     [
       "describeModel",

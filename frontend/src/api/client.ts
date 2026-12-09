@@ -1,6 +1,7 @@
 import { request, type FetchLike } from "@/api/http";
 import type {
   EntrypointSignature,
+  MethodOverrides,
   HealthResponse,
   ModelDetail,
   ModelList,
@@ -50,6 +51,12 @@ export function createApiClient(options: ApiClientOptions = {}) {
     describeEntrypoint: (model: string, method: string, call?: CallOptions) =>
       get<EntrypointSignature>(
         `odoo/entrypoints/${encodeURIComponent(model)}/${encodeURIComponent(method)}`,
+        call,
+      ),
+
+    listOverrides: (model: string, method: string, call?: CallOptions) =>
+      get<MethodOverrides>(
+        `odoo/overrides/${encodeURIComponent(model)}/${encodeURIComponent(method)}`,
         call,
       ),
 

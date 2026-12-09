@@ -1,5 +1,6 @@
 import type {
   EntrypointSignature,
+  MethodOverrides,
   ModelDetail,
   ModelList,
   OdooConnectionStatus,
@@ -34,6 +35,8 @@ export interface DataSource {
     method: string,
     call?: CallOptions,
   ): Promise<EntrypointSignature>;
+  /** Every implementation of model.method along the MRO (hook points); 404 if unknown. */
+  listOverrides(model: string, method: string, call?: CallOptions): Promise<MethodOverrides>;
   /** Every model of the connected Odoo (overview). */
   listModels(call?: CallOptions): Promise<ModelList>;
   /** One model with its fields; 404 as AppError for unknown models. */

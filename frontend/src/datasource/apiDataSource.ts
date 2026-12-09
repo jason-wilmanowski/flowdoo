@@ -13,6 +13,7 @@ export function createApiDataSource(client: ApiClient): DataSource {
     kind: "api",
     odooStatus: (call) => client.odooStatus(call),
     describeEntrypoint: (model, method, call) => client.describeEntrypoint(model, method, call),
+    listOverrides: (model, method, call) => client.listOverrides(model, method, call),
     listModels: (call) => client.listModels(call),
     describeModel: (model, call) => client.describeModel(model, call),
     listTraces: (query, call) => client.listTraces(query, call),

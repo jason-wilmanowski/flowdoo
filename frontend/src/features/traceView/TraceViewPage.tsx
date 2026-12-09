@@ -30,11 +30,37 @@ import { StepTreePane } from "./StepTreePane";
 import { TraceHeader } from "./TraceHeader";
 import styles from "./TraceView.module.css";
 
+/** Wait this long on a step before asking Odoo for its overrides (replay can be fast). */
+const HOOK_POINTS_DELAY_MS = 150;
+
 function Workspace({ trace, index }: { trace: Trace; index: TraceIndex }) {
-  const { replay } = useStores();
+  const { replay, overrides } = useStores();
   const cursor = useStore(replay, (state) => state.cursor);
   const goTo = useStore(replay, (state) => state.goTo);
   const step = stepAt(index, cursor);
+  const overridesKey = useStore(overrides, (state) => state.key);
+  const overridesPhase = useStore(overrides, (state) => state.phase);
+  const overridesData = useStore(overrides, (state) => state.overrides);
+  const overridesError = useStore(overrides, (state) => state.error);
+  const showOverrides = useStore(overrides, (state) => state.show);
+  const [hookPointsOpen, setHookPointsOpen] = useState(false);
+  const stepModel = step?.model;
+  const stepMethod = step?.method;
+
+  useEffect(() => {
+    if (!hookPointsOpen || stepModel === undefined || stepMethod === undefined) return;
+    const timer = setTimeout(() => {
+      void showOverrides(stepModel, stepMethod);
+    }, HOOK_POINTS_DELAY_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [hookPointsOpen, stepModel, stepMethod, showOverrides]);
+
+  const current = step !== null && overridesKey === `${step.model}.${step.method}`;
+  const hookPointsView = current
+    ? { phase: overridesPhase, overrides: overridesData, error: overridesError }
+    : { phase: "loading" as const, overrides: null, error: null };
   const tree = useMemo(() => buildCallTree(index), [index]);
   // rows whose expansion differs from "relevant paths open"
   const [toggled, setToggled] = useState<ReadonlySet<string>>(() => new Set());
@@ -100,7 +126,16 @@ function Workspace({ trace, index }: { trace: Trace; index: TraceIndex }) {
           }}
           end={{
             label: "Step details",
-            content: <StepDetailsPane step={step} index={index} tree={tree} onSelect={jump} />,
+            content: (
+              <StepDetailsPane
+                step={step}
+                index={index}
+                tree={tree}
+                onSelect={jump}
+                hookPoints={hookPointsView}
+                onHookPointsToggle={setHookPointsOpen}
+              />
+            ),
             defaultWidth: "var(--panel-right-w)",
             minWidth: 300,
             maxWidth: 720,
