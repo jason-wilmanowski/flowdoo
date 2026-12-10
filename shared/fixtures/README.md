@@ -17,6 +17,14 @@ durations are made up. They show the shape of a trace, not real Odoo behaviour.
 `recorded-*` files are real recordings. Values come from Odoo's demo data (fictional
 companies and people); re-record them when the schema or the recorder changes.
 
+## Overrides fixture
+
+`overrides-sale-stock.json` holds the answer of `GET /odoo/overrides/{model}/{method}` for
+every method that appears in the trace fixtures (296 methods), **recorded** from the same test
+Odoo (Odoo 19.0-20260926, `sale_stock` with demo data). Keys: `odoo_version`, `overrides`
+(`"model.method"` -> answer). The hook points of the trace view use it in fixture mode.
+Re-record it when the trace fixtures or the overrides route change.
+
 ## Registry fixture
 
 `registry-sale-stock-account.json` is the answer of `GET /odoo/models` (all 428 models)

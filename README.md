@@ -97,7 +97,7 @@ Open <http://localhost:5173>. Press `?` anywhere for the keyboard shortcuts.
 | View | What you do there |
 |---|---|
 | **Traces** | List, filter and delete recorded runs. `N` starts a new trace: model, method, record IDs and arguments, checked against the method's signature before the run. |
-| **Trace view** | Replay a run: call tree on the left (with `super()` chains, "relevant only" and search with `/`), step details on the right (field changes, module, MRO position, implementation chain, call path), the model graph or all changes over time in the middle. `Space` plays, `←`/`→` step, `Home`/`End` jump. |
+| **Trace view** | Replay a run: call tree on the left (with `super()` chains, "relevant only" and search with `/`), step details on the right (field changes, module, MRO position, implementation chain, hook points, call path), the model graph or all changes over time in the middle. `Space` plays, `←`/`→` step, `Home`/`End` jump. |
 | **Overview** | Every model of your Odoo by module: its neighbourhood as a graph (links to, linked from, inherits), its fields and the modules that define and extend it. |
 | **Settings** (`,`) | Connection details and check, data source (API or fixtures), theme. |
 
@@ -246,6 +246,7 @@ The most important ones besides the Odoo connection:
 | `GET` | `/odoo/entrypoints/{model}/{method}` | Parameters of a method before tracing it |
 | `GET` | `/odoo/models` | Every model with modules, inheritance and relations (overview) |
 | `GET` | `/odoo/models/{model}` | One model with all its fields |
+| `GET` | `/odoo/overrides/{model}/{method}` | Every implementation of a method along the MRO, with module, file and line (hook points) |
 | `POST` | `/traces` | Record a run in your Odoo (`201`; `503` if no Odoo is configured) |
 | `GET` | `/traces` | List traces (filters, paging, without payload) |
 | `GET` | `/traces/{trace_id}` | One trace with payload |

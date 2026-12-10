@@ -27,6 +27,7 @@ from ..tracing import (
     InvalidEntrypoint,
     RecorderUnavailable,
     describe_entrypoint,
+    describe_overrides,
     run_trace,
 )
 
@@ -98,6 +99,24 @@ class FlowTracerController(http.Controller):
             raise BadRequest("model and method must be non-empty strings")
         with _entrypoint_errors(model):
             return describe_entrypoint(request.env, model, method)
+
+    @http.route(
+        "/flow_tracer/v1/overrides",
+        type="json2",
+        auth="bearer",
+        methods=["POST"],
+        readonly=True,
+        save_session=False,
+    )
+    def overrides(self, model, method):
+        """Every implementation of ``model.method`` along the MRO, most derived first, with
+        module, file and line. Private methods are included: they are hook points too.
+        """
+        _check_access()
+        if not isinstance(model, str) or not model or not isinstance(method, str) or not method:
+            raise BadRequest("model and method must be non-empty strings")
+        with _entrypoint_errors(model):
+            return describe_overrides(request.env, model, method)
 
     @http.route(
         "/flow_tracer/v1/models",

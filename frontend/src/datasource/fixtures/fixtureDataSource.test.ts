@@ -123,6 +123,16 @@ describe("fixture data source", () => {
     expect(unknown.message).toContain(FIXTURE_MODE_NOTICE);
   });
 
+  it("lists recorded overrides of the methods in the fixtures only", async () => {
+    const write = await source().listOverrides("sale.order", "write");
+    const unknown = await failure(source().listOverrides("res.partner", "no_such_method"));
+
+    expect(write.implementations[0]?.position).toBe(0);
+    expect(write.implementations.at(-1)).toMatchObject({ module: null, calls_super: false });
+    expect(unknown.status).toBe(404);
+    expect(unknown.message).toMatch(/not in the fixtures/);
+  });
+
   it("deletes traces", async () => {
     const data = source();
 

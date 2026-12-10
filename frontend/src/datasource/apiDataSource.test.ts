@@ -8,6 +8,7 @@ function fakeClient(): ApiClient {
     health: vi.fn(),
     odooStatus: vi.fn().mockResolvedValue({ ok: true }),
     describeEntrypoint: vi.fn().mockResolvedValue({ method: "write" }),
+    listOverrides: vi.fn().mockResolvedValue({ implementations: [] }),
     listModels: vi.fn().mockResolvedValue({ models: [] }),
     describeModel: vi.fn().mockResolvedValue({ model: "res.partner", fields: [] }),
     listTraces: vi.fn().mockResolvedValue({ items: [], total: 0, limit: 50, offset: 0 }),
@@ -26,6 +27,7 @@ describe("api data source", () => {
     expect(source.kind).toBe("api");
     await source.odooStatus({ signal });
     await source.describeEntrypoint("res.partner", "write");
+    await source.listOverrides("res.partner", "write", { signal });
     await source.listModels({ signal });
     await source.describeModel("res.partner");
     await source.listTraces({ limit: 5 });
@@ -41,6 +43,7 @@ describe("api data source", () => {
     expect(client.odooStatus).toHaveBeenCalledWith({ signal });
     expect(client.describeEntrypoint).toHaveBeenCalledWith("res.partner", "write", undefined);
     expect(client.listTraces).toHaveBeenCalledWith({ limit: 5 }, undefined);
+    expect(client.listOverrides).toHaveBeenCalledWith("res.partner", "write", { signal });
     expect(client.listModels).toHaveBeenCalledWith({ signal });
     expect(client.describeModel).toHaveBeenCalledWith("res.partner", undefined);
     expect(client.deleteTrace).toHaveBeenCalledWith("t1", undefined);

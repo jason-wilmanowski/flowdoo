@@ -1,0 +1,4280 @@
+{
+  "odoo_version": "19.0-20260926",
+  "overrides": {
+    "account.move.line._parse_flush_fnames": {
+      "model": "account.move.line",
+      "method": "_parse_flush_fnames",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "account",
+          "file": "account/models/account_move_line.py",
+          "line": 1943,
+          "calls_super": false
+        }
+      ]
+    },
+    "account.move.line.flush_model": {
+      "model": "account.move.line",
+      "method": "flush_model",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "account",
+          "file": "account/models/account_move_line.py",
+          "line": 1952,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 6365,
+          "calls_super": false
+        }
+      ]
+    },
+    "account.tax._search": {
+      "model": "account.tax",
+      "method": "_search",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "account",
+          "file": "account/models/account_tax.py",
+          "line": 535,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 5336,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.model.data._xmlid_to_res_id": {
+      "model": "ir.model.data",
+      "method": "_xmlid_to_res_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/ir_model.py",
+          "line": 2304,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.model.data._xmlid_to_res_model_res_id": {
+      "model": "ir.model.data",
+      "method": "_xmlid_to_res_model_res_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/ir_model.py",
+          "line": 2294,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.qweb._compile": {
+      "model": "ir.qweb",
+      "method": "_compile",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/ir_qweb.py",
+          "line": 959,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.qweb._get_template_cache_keys": {
+      "model": "ir.qweb",
+      "method": "_get_template_cache_keys",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/ir_qweb.py",
+          "line": 23,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "html_editor",
+          "file": "html_editor/models/ir_qweb_fields.py",
+          "line": 169,
+          "calls_super": true
+        },
+        {
+          "position": 2,
+          "module": "base",
+          "file": "base/models/ir_qweb.py",
+          "line": 952,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.qweb._get_template_info": {
+      "model": "ir.qweb",
+      "method": "_get_template_info",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/ir_qweb.py",
+          "line": 956,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.qweb._post_processing_att": {
+      "model": "ir.qweb",
+      "method": "_post_processing_att",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/ir_qweb.py",
+          "line": 2721,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.qweb._prepare_environment": {
+      "model": "ir.qweb",
+      "method": "_prepare_environment",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "http_routing",
+          "file": "http_routing/models/ir_qweb.py",
+          "line": 37,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "base",
+          "file": "base/models/ir_qweb.py",
+          "line": 1294,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.qweb._render": {
+      "model": "ir.qweb",
+      "method": "_render",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/ir_qweb.py",
+          "line": 695,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.sequence._get_prefix_suffix": {
+      "model": "ir.sequence",
+      "method": "_get_prefix_suffix",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/ir_sequence.py",
+          "line": 207,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.sequence._next": {
+      "model": "ir.sequence",
+      "method": "_next",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/ir_sequence.py",
+          "line": 261,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.sequence._next_do": {
+      "model": "ir.sequence",
+      "method": "_next_do",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/ir_sequence.py",
+          "line": 200,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.sequence.get_next_char": {
+      "model": "ir.sequence",
+      "method": "get_next_char",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/ir_sequence.py",
+          "line": 240,
+          "calls_super": false
+        }
+      ]
+    },
+    "ir.sequence.next_by_id": {
+      "model": "ir.sequence",
+      "method": "next_by_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/ir_sequence.py",
+          "line": 273,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.followers._add_default_followers": {
+      "model": "mail.followers",
+      "method": "_add_default_followers",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_followers.py",
+          "line": 456,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.followers._add_followers": {
+      "model": "mail.followers",
+      "method": "_add_followers",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_followers.py",
+          "line": 481,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.followers._get_recipient_data": {
+      "model": "mail.followers",
+      "method": "_get_recipient_data",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sms",
+          "file": "sms/models/mail_followers.py",
+          "line": 10,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "mail",
+          "file": "mail/models/mail_followers.py",
+          "line": 115,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.followers._insert_followers": {
+      "model": "mail.followers",
+      "method": "_insert_followers",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_followers.py",
+          "line": 422,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.followers._invalidate_documents": {
+      "model": "mail.followers",
+      "method": "_invalidate_documents",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_followers.py",
+          "line": 40,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.followers.create": {
+      "model": "mail.followers",
+      "method": "create",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_followers.py",
+          "line": 51,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4616,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.guest._get_guest_from_context": {
+      "model": "mail.guest",
+      "method": "_get_guest_from_context",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/discuss/mail_guest.py",
+          "line": 62,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.mail.send": {
+      "model": "mail.mail",
+      "method": "send",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_mail.py",
+          "line": 696,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.message._get_message_id": {
+      "model": "mail.message",
+      "method": "_get_message_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_message.py",
+          "line": 1420,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.message._invalidate_documents": {
+      "model": "mail.message",
+      "method": "_invalidate_documents",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_message.py",
+          "line": 1446,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.message._is_thread_message": {
+      "model": "mail.message",
+      "method": "_is_thread_message",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_message.py",
+          "line": 1430,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.message._is_thread_message_visible": {
+      "model": "mail.message",
+      "method": "_is_thread_message_visible",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_message.py",
+          "line": 1437,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.message._search": {
+      "model": "mail.message",
+      "method": "_search",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_message.py",
+          "line": 316,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 5336,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.message.create": {
+      "model": "mail.message",
+      "method": "create",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_message.py",
+          "line": 685,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4616,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.message.default_get": {
+      "model": "mail.message",
+      "method": "default_get",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_message.py",
+          "line": 77,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 1270,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.message.subtype.default_subtypes": {
+      "model": "mail.message.subtype",
+      "method": "default_subtypes",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_message_subtype.py",
+          "line": 100,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.render.mixin._render_eval_context": {
+      "model": "mail.render.mixin",
+      "method": "_render_eval_context",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_render_mixin.py",
+          "line": 311,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.render.mixin._render_template_qweb_view": {
+      "model": "mail.render.mixin",
+      "method": "_render_template_qweb_view",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_render_mixin.py",
+          "line": 488,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.thread._notify_get_reply_to": {
+      "model": "mail.thread",
+      "method": "_notify_get_reply_to",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 647,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.thread._notify_get_reply_to_batch": {
+      "model": "mail.thread",
+      "method": "_notify_get_reply_to_batch",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 674,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.tracking.value._create_tracking_values": {
+      "model": "mail.tracking.value",
+      "method": "_create_tracking_values",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_tracking_value.py",
+          "line": 67,
+          "calls_super": false
+        }
+      ]
+    },
+    "mail.tracking.value.create": {
+      "model": "mail.tracking.value",
+      "method": "create",
+      "implementations": [
+        {
+          "position": 0,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4616,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.category._compute_field_value": {
+      "model": "product.category",
+      "method": "_compute_field_value",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 481,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4960,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.category._compute_parent_route_ids": {
+      "model": "product.category",
+      "method": "_compute_parent_route_ids",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/product.py",
+          "line": 1333,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.category._compute_total_route_ids": {
+      "model": "product.category",
+      "method": "_compute_total_route_ids",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/product.py",
+          "line": 1348,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.category._track_prepare": {
+      "model": "product.category",
+      "method": "_track_prepare",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 527,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product._check_company_domain": {
+      "model": "product.product",
+      "method": "_check_company_domain",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "product",
+          "file": "odoo/orm/models.py",
+          "line": 169,
+          "calls_super": false
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4003,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product._compute_display_name": {
+      "model": "product.product",
+      "method": "_compute_display_name",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "product",
+          "file": "product/models/product_product.py",
+          "line": 816,
+          "calls_super": false
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 1437,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product._compute_field_value": {
+      "model": "product.product",
+      "method": "_compute_field_value",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 481,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4960,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product._compute_quantities": {
+      "model": "product.product",
+      "method": "_compute_quantities",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/product.py",
+          "line": 147,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product._compute_quantities_dict": {
+      "model": "product.product",
+      "method": "_compute_quantities_dict",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/product.py",
+          "line": 164,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product._get_description": {
+      "model": "product.product",
+      "method": "_get_description",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/product.py",
+          "line": 321,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product._get_domain_locations": {
+      "model": "product.product",
+      "method": "_get_domain_locations",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/product.py",
+          "line": 343,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product._get_domain_locations_new": {
+      "model": "product.product",
+      "method": "_get_domain_locations_new",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/product.py",
+          "line": 398,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product._get_picking_description": {
+      "model": "product.product",
+      "method": "_get_picking_description",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/product.py",
+          "line": 333,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product._get_rules_from_location": {
+      "model": "product.product",
+      "method": "_get_rules_from_location",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/product.py",
+          "line": 724,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product._search": {
+      "model": "product.product",
+      "method": "_search",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "product",
+          "file": "product/models/product_product.py",
+          "line": 809,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 5336,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product._track_prepare": {
+      "model": "product.product",
+      "method": "_track_prepare",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 527,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.product.get_total_routes": {
+      "model": "product.product",
+      "method": "get_total_routes",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/product.py",
+          "line": 317,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.template.attribute.value._filter_single_value_lines": {
+      "model": "product.template.attribute.value",
+      "method": "_filter_single_value_lines",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "product",
+          "file": "product/models/product_template_attribute_value.py",
+          "line": 176,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.template.attribute.value._get_combination_name": {
+      "model": "product.template.attribute.value",
+      "method": "_get_combination_name",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "product",
+          "file": "product/models/product_template_attribute_value.py",
+          "line": 170,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.template.attribute.value._is_from_single_value_line": {
+      "model": "product.template.attribute.value",
+      "method": "_is_from_single_value_line",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "product",
+          "file": "product/models/product_template_attribute_value.py",
+          "line": 191,
+          "calls_super": false
+        }
+      ]
+    },
+    "product.template.attribute.value._without_no_variant_attributes": {
+      "model": "product.template.attribute.value",
+      "method": "_without_no_variant_attributes",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "product",
+          "file": "product/models/product_template_attribute_value.py",
+          "line": 164,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.company._compute_catchall": {
+      "model": "res.company",
+      "method": "_compute_catchall",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/res_company.py",
+          "line": 45,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.company._compute_field_value": {
+      "model": "res.company",
+      "method": "_compute_field_value",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 481,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4960,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.company._track_prepare": {
+      "model": "res.company",
+      "method": "_track_prepare",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 527,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.currency._get_conversion_rate": {
+      "model": "res.currency",
+      "method": "_get_conversion_rate",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/res_currency.py",
+          "line": 272,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.groups._is_feature_enabled": {
+      "model": "res.groups",
+      "method": "_is_feature_enabled",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/res_groups.py",
+          "line": 378,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.partner._check_company_domain": {
+      "model": "res.partner",
+      "method": "_check_company_domain",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "odoo/orm/models.py",
+          "line": 169,
+          "calls_super": false
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4003,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.partner._compute_email_formatted": {
+      "model": "res.partner",
+      "method": "_compute_email_formatted",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/res_partner.py",
+          "line": 601,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.partner._compute_field_value": {
+      "model": "res.partner",
+      "method": "_compute_field_value",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 481,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4960,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.partner._track_prepare": {
+      "model": "res.partner",
+      "method": "_track_prepare",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 527,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.partner.with_user": {
+      "model": "res.partner",
+      "method": "with_user",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 37,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 5993,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.users._has_group": {
+      "model": "res.users",
+      "method": "_has_group",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/res_users.py",
+          "line": 1085,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.users._is_public": {
+      "model": "res.users",
+      "method": "_is_public",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/res_users.py",
+          "line": 1173,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.users.has_group": {
+      "model": "res.users",
+      "method": "has_group",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/res_users.py",
+          "line": 1065,
+          "calls_super": false
+        }
+      ]
+    },
+    "res.users.has_groups": {
+      "model": "res.users",
+      "method": "has_groups",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "base",
+          "file": "base/models/res_users.py",
+          "line": 1033,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._action_confirm": {
+      "model": "sale.order",
+      "method": "_action_confirm",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order.py",
+          "line": 213,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1233,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._check_warehouse": {
+      "model": "sale.order",
+      "method": "_check_warehouse",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order.py",
+          "line": 130,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._compute_currency_rate": {
+      "model": "sale.order",
+      "method": "_compute_currency_rate",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 459,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._compute_delivery_status": {
+      "model": "sale.order",
+      "method": "_compute_delivery_status",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order.py",
+          "line": 90,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._compute_display_name": {
+      "model": "sale.order",
+      "method": "_compute_display_name",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 334,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 1437,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._compute_effective_date": {
+      "model": "sale.order",
+      "method": "_compute_effective_date",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order.py",
+          "line": 83,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._compute_field_value": {
+      "model": "sale.order",
+      "method": "_compute_field_value",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1966,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 481,
+          "calls_super": true
+        },
+        {
+          "position": 2,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4960,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._compute_invoice_status": {
+      "model": "sale.order",
+      "method": "_compute_invoice_status",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 619,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._compute_picking_ids": {
+      "model": "sale.order",
+      "method": "_compute_picking_ids",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order.py",
+          "line": 217,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._confirmation_error_message": {
+      "model": "sale.order",
+      "method": "_confirmation_error_message",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1205,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._create_upsell_activity": {
+      "model": "sale.order",
+      "method": "_create_upsell_activity",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1981,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._discard_tracking": {
+      "model": "sale.order",
+      "method": "_discard_tracking",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1698,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._fallback_lang": {
+      "model": "sale.order",
+      "method": "_fallback_lang",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 506,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._get_message_create_ignore_field_names": {
+      "model": "sale.order",
+      "method": "_get_message_create_ignore_field_names",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3108,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._get_message_create_valid_field_names": {
+      "model": "sale.order",
+      "method": "_get_message_create_valid_field_names",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3072,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._get_notify_valid_parameters": {
+      "model": "sale.order",
+      "method": "_get_notify_valid_parameters",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sms",
+          "file": "sms/models/mail_thread.py",
+          "line": 235,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3170,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._is_notification_scheduled": {
+      "model": "sale.order",
+      "method": "_is_notification_scheduled",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3196,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._mail_get_alias_domains": {
+      "model": "sale.order",
+      "method": "_mail_get_alias_domains",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 98,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._mail_get_companies": {
+      "model": "sale.order",
+      "method": "_mail_get_companies",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 128,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._mail_get_company_field": {
+      "model": "sale.order",
+      "method": "_mail_get_company_field",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 124,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._mail_track": {
+      "model": "sale.order",
+      "method": "_mail_track",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 226,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._mail_track_get_field_sequence": {
+      "model": "sale.order",
+      "method": "_mail_track_get_field_sequence",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 308,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._mail_track_order_fields": {
+      "model": "sale.order",
+      "method": "_mail_track_order_fields",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 289,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._message_auto_subscribe": {
+      "model": "sale.order",
+      "method": "_message_auto_subscribe",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 4780,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._message_auto_subscribe_followers": {
+      "model": "sale.order",
+      "method": "_message_auto_subscribe_followers",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 4710,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._message_compute_author": {
+      "model": "sale.order",
+      "method": "_message_compute_author",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 2969,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._message_compute_parent_id": {
+      "model": "sale.order",
+      "method": "_message_compute_parent_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3007,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._message_create": {
+      "model": "sale.order",
+      "method": "_message_create",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3042,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._message_post_after_hook": {
+      "model": "sale.order",
+      "method": "_message_post_after_hook",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 2375,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._message_track": {
+      "model": "sale.order",
+      "method": "_message_track",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 645,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._message_track_post_template": {
+      "model": "sale.order",
+      "method": "_message_track_post_template",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 703,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._notify_get_recipients": {
+      "model": "sale.order",
+      "method": "_notify_get_recipients",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 4031,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._notify_get_reply_to": {
+      "model": "sale.order",
+      "method": "_notify_get_reply_to",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 647,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._notify_get_reply_to_batch": {
+      "model": "sale.order",
+      "method": "_notify_get_reply_to_batch",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 674,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._notify_thread": {
+      "model": "sale.order",
+      "method": "_notify_thread",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sms",
+          "file": "sms/models/mail_thread.py",
+          "line": 138,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3279,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._notify_thread_by_sms": {
+      "model": "sale.order",
+      "method": "_notify_thread_by_sms",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sms",
+          "file": "sms/models/mail_thread.py",
+          "line": 146,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._notify_thread_with_out_of_office": {
+      "model": "sale.order",
+      "method": "_notify_thread_with_out_of_office",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 4385,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._prepare_confirmation_values": {
+      "model": "sale.order",
+      "method": "_prepare_confirmation_values",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1220,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._process_attachments_for_post": {
+      "model": "sale.order",
+      "method": "_process_attachments_for_post",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 2387,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._raise_for_invalid_parameters": {
+      "model": "sale.order",
+      "method": "_raise_for_invalid_parameters",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3214,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._send_order_confirmation_mail": {
+      "model": "sale.order",
+      "method": "_send_order_confirmation_mail",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1239,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._should_be_locked": {
+      "model": "sale.order",
+      "method": "_should_be_locked",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1200,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._track_finalize": {
+      "model": "sale.order",
+      "method": "_track_finalize",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1705,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 567,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._track_get_default_log_message": {
+      "model": "sale.order",
+      "method": "_track_get_default_log_message",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 605,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._track_prepare": {
+      "model": "sale.order",
+      "method": "_track_prepare",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 527,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._track_subtype": {
+      "model": "sale.order",
+      "method": "_track_subtype",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1784,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 633,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order._track_template": {
+      "model": "sale.order",
+      "method": "_track_template",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 743,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.action_confirm": {
+      "model": "sale.order",
+      "method": "action_confirm",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1168,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.action_lock": {
+      "model": "sale.order",
+      "method": "action_lock",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1320,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._action_launch_stock_rule": {
+      "model": "sale.order.line",
+      "method": "_action_launch_stock_rule",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order_line.py",
+          "line": 385,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._compute_invoice_status": {
+      "model": "sale.order.line",
+      "method": "_compute_invoice_status",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order_line.py",
+          "line": 222,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "sale",
+          "file": "sale/models/sale_order_line.py",
+          "line": 1086,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._compute_qty_delivered": {
+      "model": "sale.order.line",
+      "method": "_compute_qty_delivered",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order_line.py",
+          "line": 195,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "sale",
+          "file": "sale/models/sale_order_line.py",
+          "line": 898,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._compute_qty_to_invoice": {
+      "model": "sale.order.line",
+      "method": "_compute_qty_to_invoice",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order_line.py",
+          "line": 1056,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._compute_untaxed_amount_to_invoice": {
+      "model": "sale.order.line",
+      "method": "_compute_untaxed_amount_to_invoice",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order_line.py",
+          "line": 1163,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._create_procurements": {
+      "model": "sale.order.line",
+      "method": "_create_procurements",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order_line.py",
+          "line": 379,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._expected_date": {
+      "model": "sale.order.line",
+      "method": "_expected_date",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order_line.py",
+          "line": 1496,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._get_delivered_quantity_by_analytic": {
+      "model": "sale.order.line",
+      "method": "_get_delivered_quantity_by_analytic",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order_line.py",
+          "line": 950,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._get_invoice_lines": {
+      "model": "sale.order.line",
+      "method": "_get_invoice_lines",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order_line.py",
+          "line": 1045,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._get_location_final": {
+      "model": "sale.order.line",
+      "method": "_get_location_final",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order_line.py",
+          "line": 312,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._get_outgoing_incoming_moves": {
+      "model": "sale.order.line",
+      "method": "_get_outgoing_incoming_moves",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order_line.py",
+          "line": 329,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._get_qty_procurement": {
+      "model": "sale.order.line",
+      "method": "_get_qty_procurement",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order_line.py",
+          "line": 317,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._get_sale_order_line_multiline_description_variants": {
+      "model": "sale.order.line",
+      "method": "_get_sale_order_line_multiline_description_variants",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order_line.py",
+          "line": 443,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._prepare_procurement_values": {
+      "model": "sale.order.line",
+      "method": "_prepare_procurement_values",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order_line.py",
+          "line": 284,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "sale",
+          "file": "sale/models/sale_order_line.py",
+          "line": 1573,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._prepare_qty_delivered": {
+      "model": "sale.order.line",
+      "method": "_prepare_qty_delivered",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order_line.py",
+          "line": 199,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "sale",
+          "file": "sale/models/sale_order_line.py",
+          "line": 927,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._prepare_reference_vals": {
+      "model": "sale.order.line",
+      "method": "_prepare_reference_vals",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order_line.py",
+          "line": 373,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._read_group_groupby": {
+      "model": "sale.order.line",
+      "method": "_read_group_groupby",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "analytic",
+          "file": "analytic/models/analytic_mixin.py",
+          "line": 125,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 2021,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._validate_analytic_distribution": {
+      "model": "sale.order.line",
+      "method": "_validate_analytic_distribution",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order_line.py",
+          "line": 1580,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line._validate_distribution": {
+      "model": "sale.order.line",
+      "method": "_validate_distribution",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "analytic",
+          "file": "analytic/models/analytic_mixin.py",
+          "line": 182,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.line.filtered_domain": {
+      "model": "sale.order.line",
+      "method": "filtered_domain",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "analytic",
+          "file": "analytic/models/analytic_mixin.py",
+          "line": 162,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 6264,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.message_post": {
+      "model": "sale.order",
+      "method": "message_post",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1716,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "sms",
+          "file": "sms/models/mail_thread.py",
+          "line": 47,
+          "calls_super": true
+        },
+        {
+          "position": 2,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 2199,
+          "calls_super": false
+        }
+      ]
+    },
+    "sale.order.write": {
+      "model": "sale.order",
+      "method": "write",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/sale_order.py",
+          "line": 154,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "sale",
+          "file": "sale/models/sale_order.py",
+          "line": 1042,
+          "calls_super": true
+        },
+        {
+          "position": 2,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 384,
+          "calls_super": true
+        },
+        {
+          "position": 3,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4340,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.location._child_of": {
+      "model": "stock.location",
+      "method": "_child_of",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_location.py",
+          "line": 464,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.location.should_bypass_reservation": {
+      "model": "stock.location",
+      "method": "should_bypass_reservation",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_location.py",
+          "line": 411,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._action_assign": {
+      "model": "stock.move",
+      "method": "_action_assign",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 2051,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._action_confirm": {
+      "model": "stock.move",
+      "method": "_action_confirm",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1689,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._assign_picking": {
+      "model": "stock.move",
+      "method": "_assign_picking",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1553,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._assign_picking_post_process": {
+      "model": "stock.move",
+      "method": "_assign_picking_post_process",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/stock.py",
+          "line": 114,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1598,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._clean_merged": {
+      "model": "stock.move",
+      "method": "_clean_merged",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1300,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_delay_alert_date": {
+      "model": "stock.move",
+      "method": "_compute_delay_alert_date",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 391,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_description_picking": {
+      "model": "stock.move",
+      "method": "_compute_description_picking",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/stock.py",
+          "line": 26,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 805,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_is_dropship": {
+      "model": "stock.move",
+      "method": "_compute_is_dropship",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock_account",
+          "file": "stock_account/models/stock_move.py",
+          "line": 87,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_is_in": {
+      "model": "stock.move",
+      "method": "_compute_is_in",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock_account",
+          "file": "stock_account/models/stock_move.py",
+          "line": 71,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_is_out": {
+      "model": "stock.move",
+      "method": "_compute_is_out",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock_account",
+          "file": "stock_account/models/stock_move.py",
+          "line": 79,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_location_dest_id": {
+      "model": "stock.move",
+      "method": "_compute_location_dest_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 224,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_location_id": {
+      "model": "stock.move",
+      "method": "_compute_location_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 212,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_packaging_uom_id": {
+      "model": "stock.move",
+      "method": "_compute_packaging_uom_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/stock.py",
+          "line": 19,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 741,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_packaging_uom_qty": {
+      "model": "stock.move",
+      "method": "_compute_packaging_uom_qty",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 746,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_partner_id": {
+      "model": "stock.move",
+      "method": "_compute_partner_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 386,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_picked": {
+      "model": "stock.move",
+      "method": "_compute_picked",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 281,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_picking_type_id": {
+      "model": "stock.move",
+      "method": "_compute_picking_type_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 298,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_priority": {
+      "model": "stock.move",
+      "method": "_compute_priority",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 293,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_product_qty": {
+      "model": "stock.move",
+      "method": "_compute_product_qty",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 380,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_quantity": {
+      "model": "stock.move",
+      "method": "_compute_quantity",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 411,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_reference": {
+      "model": "stock.move",
+      "method": "_compute_reference",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 357,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._compute_reservation_date": {
+      "model": "stock.move",
+      "method": "_compute_reservation_date",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 730,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._create_analytic_move": {
+      "model": "stock.move",
+      "method": "_create_analytic_move",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock_account",
+          "file": "stock_account/models/stock_move.py",
+          "line": 223,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._get_analytic_distribution": {
+      "model": "stock.move",
+      "method": "_get_analytic_distribution",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock_account",
+          "file": "stock_account/models/stock_move.py",
+          "line": 255,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._get_description": {
+      "model": "stock.move",
+      "method": "_get_description",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 816,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._get_lang": {
+      "model": "stock.move",
+      "method": "_get_lang",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 2448,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._get_new_picking_values": {
+      "model": "stock.move",
+      "method": "_get_new_picking_values",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1657,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._get_orderpoints_to_update": {
+      "model": "stock.move",
+      "method": "_get_orderpoints_to_update",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 924,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._get_relevant_state_among_moves": {
+      "model": "stock.move",
+      "method": "_get_relevant_state_among_moves",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1412,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._inverse_picked": {
+      "model": "stock.move",
+      "method": "_inverse_picked",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock_account",
+          "file": "stock_account/models/stock_move.py",
+          "line": 141,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 289,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._key_assign_picking": {
+      "model": "stock.move",
+      "method": "_key_assign_picking",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1528,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._merge_move_itemgetter": {
+      "model": "stock.move",
+      "method": "_merge_move_itemgetter",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1308,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._merge_moves": {
+      "model": "stock.move",
+      "method": "_merge_moves",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1329,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._post_process_created_moves": {
+      "model": "stock.move",
+      "method": "_post_process_created_moves",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 2414,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._prepare_analytic_lines": {
+      "model": "stock.move",
+      "method": "_prepare_analytic_lines",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock_account",
+          "file": "stock_account/models/stock_move.py",
+          "line": 613,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._prepare_merge_moves_distinct_fields": {
+      "model": "stock.move",
+      "method": "_prepare_merge_moves_distinct_fields",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/stock.py",
+          "line": 89,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1281,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._prepare_merge_negative_moves_excluded_distinct_fields": {
+      "model": "stock.move",
+      "method": "_prepare_merge_negative_moves_excluded_distinct_fields",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1296,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._prepare_procurement_qty": {
+      "model": "stock.move",
+      "method": "_prepare_procurement_qty",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1790,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._recompute_state": {
+      "model": "stock.move",
+      "method": "_recompute_state",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 2420,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._search_picking_for_assignation": {
+      "model": "stock.move",
+      "method": "_search_picking_for_assignation",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1545,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._search_picking_for_assignation_domain": {
+      "model": "stock.move",
+      "method": "_search_picking_for_assignation_domain",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1535,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._set_references": {
+      "model": "stock.move",
+      "method": "_set_references",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 800,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._should_assign_at_confirm": {
+      "model": "stock.move",
+      "method": "_should_assign_at_confirm",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1973,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._should_be_assigned": {
+      "model": "stock.move",
+      "method": "_should_be_assigned",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1685,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._should_bypass_reservation": {
+      "model": "stock.move",
+      "method": "_should_bypass_reservation",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1968,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._trigger_scheduler": {
+      "model": "stock.move",
+      "method": "_trigger_scheduler",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 2610,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._update_candidate_moves_list": {
+      "model": "stock.move",
+      "method": "_update_candidate_moves_list",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1304,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._update_orderpoints": {
+      "model": "stock.move",
+      "method": "_update_orderpoints",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 914,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._update_reserved_quantity": {
+      "model": "stock.move",
+      "method": "_update_reserved_quantity",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1906,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move._update_reserved_quantity_vals": {
+      "model": "stock.move",
+      "method": "_update_reserved_quantity_vals",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 1918,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move.create": {
+      "model": "stock.move",
+      "method": "create",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock_account",
+          "file": "stock_account/models/stock_move.py",
+          "line": 155,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 824,
+          "calls_super": true
+        },
+        {
+          "position": 2,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4616,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move.default_get": {
+      "model": "stock.move",
+      "method": "default_get",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 776,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 1270,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move.line._apply_putaway_strategy": {
+      "model": "stock.move.line",
+      "method": "_apply_putaway_strategy",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_move_line.py",
+          "line": 262,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move.line._update_stock_move_value": {
+      "model": "stock.move.line",
+      "method": "_update_stock_move_value",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock_account",
+          "file": "stock_account/models/stock_move_line.py",
+          "line": 47,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move.line.create": {
+      "model": "stock.move.line",
+      "method": "create",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock_account",
+          "file": "stock_account/models/stock_move_line.py",
+          "line": 7,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "stock",
+          "file": "stock/models/stock_move_line.py",
+          "line": 345,
+          "calls_super": true
+        },
+        {
+          "position": 2,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4616,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.move.write": {
+      "model": "stock.move",
+      "method": "write",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/stock.py",
+          "line": 129,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "stock",
+          "file": "stock/models/stock_move.py",
+          "line": 839,
+          "calls_super": true
+        },
+        {
+          "position": 2,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4340,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.package._apply_package_dest_for_entire_packs": {
+      "model": "stock.package",
+      "method": "_apply_package_dest_for_entire_packs",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_package.py",
+          "line": 546,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.package._get_all_children_package_dest_ids": {
+      "model": "stock.package",
+      "method": "_get_all_children_package_dest_ids",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_package.py",
+          "line": 511,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.package._get_weight": {
+      "model": "stock.package",
+      "method": "_get_weight",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_package.py",
+          "line": 435,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._autoconfirm_picking": {
+      "model": "stock.picking",
+      "method": "_autoconfirm_picking",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 1570,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._check_entire_pack": {
+      "model": "stock.picking",
+      "method": "_check_entire_pack",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 1329,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._compute_bulk_weight": {
+      "model": "stock.picking",
+      "method": "_compute_bulk_weight",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 875,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._compute_date_deadline": {
+      "model": "stock.picking",
+      "method": "_compute_date_deadline",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 916,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._compute_field_value": {
+      "model": "stock.picking",
+      "method": "_compute_field_value",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 481,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4960,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._compute_has_deadline_issue": {
+      "model": "stock.picking",
+      "method": "_compute_has_deadline_issue",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 724,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._compute_move_type": {
+      "model": "stock.picking",
+      "method": "_compute_move_type",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/stock.py",
+          "line": 197,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 719,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._compute_sale_id": {
+      "model": "stock.picking",
+      "method": "_compute_sale_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/stock.py",
+          "line": 189,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._compute_scheduled_date": {
+      "model": "stock.picking",
+      "method": "_compute_scheduled_date",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 864,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._compute_shipping_weight": {
+      "model": "stock.picking",
+      "method": "_compute_shipping_weight",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 892,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._compute_state": {
+      "model": "stock.picking",
+      "method": "_compute_state",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 815,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._creation_message": {
+      "model": "stock.picking",
+      "method": "_creation_message",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 494,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._creation_subtype": {
+      "model": "stock.picking",
+      "method": "_creation_subtype",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 487,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._default_picking_type_id": {
+      "model": "stock.picking",
+      "method": "_default_picking_type_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 544,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._fallback_lang": {
+      "model": "stock.picking",
+      "method": "_fallback_lang",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 506,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._get_message_create_ignore_field_names": {
+      "model": "stock.picking",
+      "method": "_get_message_create_ignore_field_names",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3108,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._get_message_create_valid_field_names": {
+      "model": "stock.picking",
+      "method": "_get_message_create_valid_field_names",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3072,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._get_notify_valid_parameters": {
+      "model": "stock.picking",
+      "method": "_get_notify_valid_parameters",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sms",
+          "file": "sms/models/mail_thread.py",
+          "line": 235,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3170,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._get_source_from_ref": {
+      "model": "stock.picking",
+      "method": "_get_source_from_ref",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3114,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._is_notification_scheduled": {
+      "model": "stock.picking",
+      "method": "_is_notification_scheduled",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3196,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._mail_get_alias_domains": {
+      "model": "stock.picking",
+      "method": "_mail_get_alias_domains",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 98,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._mail_get_companies": {
+      "model": "stock.picking",
+      "method": "_mail_get_companies",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 128,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._mail_get_company_field": {
+      "model": "stock.picking",
+      "method": "_mail_get_company_field",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 124,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._message_auto_subscribe": {
+      "model": "stock.picking",
+      "method": "_message_auto_subscribe",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 4780,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._message_auto_subscribe_followers": {
+      "model": "stock.picking",
+      "method": "_message_auto_subscribe_followers",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 4710,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._message_compute_author": {
+      "model": "stock.picking",
+      "method": "_message_compute_author",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 2969,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._message_compute_parent_id": {
+      "model": "stock.picking",
+      "method": "_message_compute_parent_id",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3007,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._message_create": {
+      "model": "stock.picking",
+      "method": "_message_create",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3042,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._message_log_batch": {
+      "model": "stock.picking",
+      "method": "_message_log_batch",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 2913,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._message_post_after_hook": {
+      "model": "stock.picking",
+      "method": "_message_post_after_hook",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 2375,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._message_track_post_template": {
+      "model": "stock.picking",
+      "method": "_message_track_post_template",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 703,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._notify_get_recipients": {
+      "model": "stock.picking",
+      "method": "_notify_get_recipients",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 4031,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._notify_get_reply_to": {
+      "model": "stock.picking",
+      "method": "_notify_get_reply_to",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 647,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._notify_get_reply_to_batch": {
+      "model": "stock.picking",
+      "method": "_notify_get_reply_to_batch",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/models.py",
+          "line": 674,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._notify_thread": {
+      "model": "stock.picking",
+      "method": "_notify_thread",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sms",
+          "file": "sms/models/mail_thread.py",
+          "line": 138,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3279,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._notify_thread_by_sms": {
+      "model": "stock.picking",
+      "method": "_notify_thread_by_sms",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sms",
+          "file": "sms/models/mail_thread.py",
+          "line": 146,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._notify_thread_with_out_of_office": {
+      "model": "stock.picking",
+      "method": "_notify_thread_with_out_of_office",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 4385,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._process_attachments_for_post": {
+      "model": "stock.picking",
+      "method": "_process_attachments_for_post",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 2387,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._raise_for_invalid_parameters": {
+      "model": "stock.picking",
+      "method": "_raise_for_invalid_parameters",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 3214,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._set_scheduled_date": {
+      "model": "stock.picking",
+      "method": "_set_scheduled_date",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 925,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._track_discard": {
+      "model": "stock.picking",
+      "method": "_track_discard",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 552,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._track_finalize": {
+      "model": "stock.picking",
+      "method": "_track_finalize",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 567,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._track_post_template_finalize": {
+      "model": "stock.picking",
+      "method": "_track_post_template_finalize",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 591,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._track_prepare": {
+      "model": "stock.picking",
+      "method": "_track_prepare",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 527,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking._track_template": {
+      "model": "stock.picking",
+      "method": "_track_template",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 743,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking.action_confirm": {
+      "model": "stock.picking",
+      "method": "action_confirm",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 1194,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking.create": {
+      "model": "stock.picking",
+      "method": "create",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_picking.py",
+          "line": 1123,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 312,
+          "calls_super": true
+        },
+        {
+          "position": 2,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4616,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking.message_post": {
+      "model": "stock.picking",
+      "method": "message_post",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sms",
+          "file": "sms/models/mail_thread.py",
+          "line": 47,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 2199,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.picking.message_post_with_source": {
+      "model": "stock.picking",
+      "method": "message_post_with_source",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "mail",
+          "file": "mail/models/mail_thread.py",
+          "line": 2638,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.quant._gather": {
+      "model": "stock.quant",
+      "method": "_gather",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_quant.py",
+          "line": 771,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.quant._get_available_quantity": {
+      "model": "stock.quant",
+      "method": "_get_available_quantity",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_quant.py",
+          "line": 793,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.quant._get_gather_domain": {
+      "model": "stock.quant",
+      "method": "_get_gather_domain",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_quant.py",
+          "line": 750,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.quant._get_quants_by_products_locations": {
+      "model": "stock.quant",
+      "method": "_get_quants_by_products_locations",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_quant.py",
+          "line": 916,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.quant._get_removal_strategy": {
+      "model": "stock.quant",
+      "method": "_get_removal_strategy",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_quant.py",
+          "line": 617,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.quant._get_removal_strategy_order": {
+      "model": "stock.quant",
+      "method": "_get_removal_strategy_order",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_quant.py",
+          "line": 740,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.quant._get_reserve_quantity": {
+      "model": "stock.quant",
+      "method": "_get_reserve_quantity",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_quant.py",
+          "line": 834,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.quant._read_group_select": {
+      "model": "stock.quant",
+      "method": "_read_group_select",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock_account",
+          "file": "stock_account/models/stock_quant.py",
+          "line": 67,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "stock",
+          "file": "stock/models/stock_quant.py",
+          "line": 328,
+          "calls_super": true
+        },
+        {
+          "position": 2,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 1959,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.quant._search": {
+      "model": "stock.quant",
+      "method": "_search",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_quant.py",
+          "line": 179,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 5336,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.reference.create": {
+      "model": "stock.reference",
+      "method": "create",
+      "implementations": [
+        {
+          "position": 0,
+          "module": null,
+          "file": "odoo/orm/models.py",
+          "line": 4616,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.rule._check_intercomp_location": {
+      "model": "stock.rule",
+      "method": "_check_intercomp_location",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_rule.py",
+          "line": 642,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.rule._filter_warehouse_routes": {
+      "model": "stock.rule",
+      "method": "_filter_warehouse_routes",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_rule.py",
+          "line": 536,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.rule._get_custom_move_fields": {
+      "model": "stock.rule",
+      "method": "_get_custom_move_fields",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "sale_stock",
+          "file": "sale_stock/models/stock.py",
+          "line": 178,
+          "calls_super": true
+        },
+        {
+          "position": 1,
+          "module": "stock",
+          "file": "stock/models/stock_rule.py",
+          "line": 320,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.rule._get_lead_days": {
+      "model": "stock.rule",
+      "method": "_get_lead_days",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_rule.py",
+          "line": 412,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.rule._get_rule": {
+      "model": "stock.rule",
+      "method": "_get_rule",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_rule.py",
+          "line": 566,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.rule._get_rule_domain": {
+      "model": "stock.rule",
+      "method": "_get_rule_domain",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_rule.py",
+          "line": 648,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.rule._get_stock_move_values": {
+      "model": "stock.rule",
+      "method": "_get_stock_move_values",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_rule.py",
+          "line": 326,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.rule._run_pull": {
+      "model": "stock.rule",
+      "method": "_run_pull",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_rule.py",
+          "line": 289,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.rule._search_rule_for_warehouses": {
+      "model": "stock.rule",
+      "method": "_search_rule_for_warehouses",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_rule.py",
+          "line": 508,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.rule._serialize_procurement_values": {
+      "model": "stock.rule",
+      "method": "_serialize_procurement_values",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_rule.py",
+          "line": 389,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.rule._skip_procurement": {
+      "model": "stock.rule",
+      "method": "_skip_procurement",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_rule.py",
+          "line": 446,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.rule.run": {
+      "model": "stock.rule",
+      "method": "run",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_rule.py",
+          "line": 452,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse._get_partner_locations": {
+      "model": "stock.warehouse",
+      "method": "_get_partner_locations",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_warehouse.py",
+          "line": 749,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint._compute_days_to_order": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "_compute_days_to_order",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 248,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint._compute_deadline_date": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "_compute_deadline_date",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 123,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint._compute_lead_days": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "_compute_lead_days",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 180,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint._compute_qty": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "_compute_qty",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 372,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint._compute_qty_to_order": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "_compute_qty_to_order",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 393,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint._compute_qty_to_order_computed": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "_compute_qty_to_order_computed",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 415,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint._compute_rules": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "_compute_rules",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 191,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint._get_lead_days_values": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "_get_lead_days_values",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 478,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint._get_product_context": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "_get_product_context",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 484,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint._post_process_scheduler": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "_post_process_scheduler",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 795,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint._procure_orderpoint_confirm": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "_procure_orderpoint_confirm",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 712,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint._quantity_in_progress": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "_quantity_in_progress",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 673,
+          "calls_super": false
+        }
+      ]
+    },
+    "stock.warehouse.orderpoint.get_horizon_days": {
+      "model": "stock.warehouse.orderpoint",
+      "method": "get_horizon_days",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/stock_orderpoint.py",
+          "line": 816,
+          "calls_super": false
+        }
+      ]
+    },
+    "uom.uom._adjust_uom_quantities": {
+      "model": "uom.uom",
+      "method": "_adjust_uom_quantities",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "stock",
+          "file": "stock/models/product.py",
+          "line": 1406,
+          "calls_super": false
+        }
+      ]
+    },
+    "uom.uom._compute_quantity": {
+      "model": "uom.uom",
+      "method": "_compute_quantity",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "uom",
+          "file": "uom/models/uom_uom.py",
+          "line": 147,
+          "calls_super": false
+        }
+      ]
+    },
+    "uom.uom._compute_rounding": {
+      "model": "uom.uom",
+      "method": "_compute_rounding",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "uom",
+          "file": "uom/models/uom_uom.py",
+          "line": 62,
+          "calls_super": false
+        }
+      ]
+    },
+    "uom.uom.compare": {
+      "model": "uom.uom",
+      "method": "compare",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "uom",
+          "file": "uom/models/uom_uom.py",
+          "line": 122,
+          "calls_super": false
+        }
+      ]
+    },
+    "uom.uom.is_zero": {
+      "model": "uom.uom",
+      "method": "is_zero",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "uom",
+          "file": "uom/models/uom_uom.py",
+          "line": 133,
+          "calls_super": false
+        }
+      ]
+    },
+    "uom.uom.round": {
+      "model": "uom.uom",
+      "method": "round",
+      "implementations": [
+        {
+          "position": 0,
+          "module": "uom",
+          "file": "uom/models/uom_uom.py",
+          "line": 116,
+          "calls_super": false
+        }
+      ]
+    }
+  }
+}

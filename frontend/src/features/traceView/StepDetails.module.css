@@ -347,3 +347,41 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
 }
+
+.hookMain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-2) 0;
+}
+
+.hookFile {
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hookRan,
+.hookSkipped {
+  font-size: var(--text-xs);
+}
+
+.hookRan {
+  color: var(--text);
+}
+
+.hookSkipped {
+  color: var(--text-muted);
+}
+
+.hookStatic,
+.hookStatic:hover {
+  cursor: default;
+}
+
+.hookStatic:not(.layerCurrent):hover {
+  background: transparent;
+}

@@ -1,14 +1,18 @@
 import { ChevronRight } from "lucide-react";
 import { useMemo, type ReactNode } from "react";
 
+import type { AppError } from "@/api/errors";
+import type { MethodOverrides } from "@/api/types";
 import type { Step } from "@/generated/trace";
 import { formatDuration } from "@/lib/format";
 import type { TraceIndex } from "@/lib/replay/traceIndex";
-import { Badge, CodeValue, DiffRow, Icon, StepRow } from "@/ui";
+import type { Phase } from "@/stores";
+import { Badge, CodeValue, DiffRow, Icon, Skeleton, StepRow } from "@/ui";
 
 import { stepKind } from "../traces/stepKinds";
 import { netChanges, type RecordEffect } from "./model/changes";
 import { callPath, chainOfStep, type CallTree } from "./model/callTree";
+import { hookPoints } from "./model/hookPoints";
 import { formatValue } from "./model/values";
 import styles from "./StepDetails.module.css";
 
@@ -26,16 +30,24 @@ function Section({
   count,
   hint,
   defaultOpen = true,
+  onToggle,
   children,
 }: {
   title: string;
   count?: number;
   hint?: string;
   defaultOpen?: boolean;
+  onToggle?: (open: boolean) => void;
   children: ReactNode;
 }) {
   return (
-    <details className={styles.section} open={defaultOpen}>
+    <details
+      className={styles.section}
+      open={defaultOpen}
+      onToggle={(event) => {
+        onToggle?.(event.currentTarget.open);
+      }}
+    >
       <summary className={styles.summary}>
         <span className={styles.chevron}>
           <Icon icon={ChevronRight} compact />
@@ -219,18 +231,123 @@ function ImplementationChain({
   );
 }
 
+/** The overrides of the selected step's method as loaded for the hook points. */
+export interface HookPointsView {
+  phase: Phase;
+  overrides: MethodOverrides | null;
+  error: AppError | null;
+}
+
+/** Every implementation of the method along the MRO: where a module can hook in. */
+function HookPoints({
+  step,
+  chain,
+  view,
+  onSelect,
+}: {
+  step: Step;
+  chain: Step[];
+  view: HookPointsView;
+  onSelect: (id: string) => void;
+}) {
+  if (view.phase === "error") {
+    return (
+      <p className={styles.hint} role="alert">
+        Could not load the overrides: {view.error?.message ?? "unknown error"}
+      </p>
+    );
+  }
+  if (view.phase !== "ready" || !view.overrides) {
+    return <Skeleton rows={3} label="Loading overrides" />;
+  }
+  const points = hookPoints(
+    view.overrides.implementations,
+    chain.length > 0 ? chain : [step],
+    step,
+  );
+  return (
+    <>
+      <ol className={styles.chain} aria-label="Hook points">
+        {points.map((point) => {
+          const content = (
+            <>
+              <span className={styles.layerPosition}>{point.position}</span>
+              <span className={styles.hookMain}>
+                <code className={styles.layerModule}>{point.module ?? "core"}</code>
+                {point.file ? (
+                  <code className={styles.hookFile} title={`${point.file}:${String(point.line)}`}>
+                    {point.file}:{point.line}
+                  </code>
+                ) : null}
+              </span>
+              <span className={styles.superText}>
+                {point.calls_super === null
+                  ? NOT_DETERMINED
+                  : point.calls_super
+                    ? "calls super()"
+                    : "no super()"}
+              </span>
+              <span className={point.stepId ? styles.hookRan : styles.hookSkipped}>
+                {point.stepId ? "ran" : "not run"}
+              </span>
+            </>
+          );
+          const className = [styles.layer, point.current ? styles.layerCurrent : ""]
+            .join(" ")
+            .trim();
+          const stepId = point.stepId;
+          return (
+            <li key={point.position}>
+              {stepId ? (
+                <button
+                  type="button"
+                  className={className}
+                  aria-current={point.current ? "step" : undefined}
+                  onClick={() => {
+                    onSelect(stepId);
+                  }}
+                >
+                  {content}
+                </button>
+              ) : (
+                <div className={[className, styles.hookStatic].join(" ")}>{content}</div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      <p className={styles.hint}>
+        To hook in, inherit <code>{step.model}</code> in your module and override{" "}
+        <code>{step.method}</code>: it runs before the modules your module depends on; call{" "}
+        <code>super()</code> to keep the implementations below it. Whether an implementation calls{" "}
+        <code>super()</code> is read from its code: the call may still be conditional.
+      </p>
+    </>
+  );
+}
+
 export interface StepDetailsPaneProps {
   step: Step | null;
   index: TraceIndex;
   tree: CallTree;
   onSelect: (id: string) => void;
+  hookPoints: HookPointsView;
+  /** The hook points section was opened or closed; load the overrides while it is open. */
+  onHookPointsToggle: (open: boolean) => void;
 }
 
 /**
  * Everything about the selected step in one column: who implements it, what the call
  * changed (including the calls it made), its arguments, and how it was reached.
  */
-export function StepDetailsPane({ step, index, tree, onSelect }: StepDetailsPaneProps) {
+export function StepDetailsPane({
+  step,
+  index,
+  tree,
+  onSelect,
+  hookPoints: hookPointsView,
+  onHookPointsToggle,
+}: StepDetailsPaneProps) {
   const effects = useMemo(() => (step ? netChanges(index, step.id) : []), [index, step]);
   if (!step) {
     return <p className={styles.hint}>This trace has no steps.</p>;
@@ -288,6 +405,14 @@ export function StepDetailsPane({ step, index, tree, onSelect }: StepDetailsPane
             <ImplementationChain step={step} chain={chain} onSelect={onSelect} />
           </Section>
         ) : null}
+        <Section
+          title="Hook points"
+          hint="all overrides along the MRO"
+          defaultOpen={false}
+          onToggle={onHookPointsToggle}
+        >
+          <HookPoints step={step} chain={chain} view={hookPointsView} onSelect={onSelect} />
+        </Section>
         <Section title="Arguments and result">
           <div className={styles.values}>
             <span className={styles.valueLabel}>Arguments</span>

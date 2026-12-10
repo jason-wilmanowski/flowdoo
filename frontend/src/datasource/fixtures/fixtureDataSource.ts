@@ -3,7 +3,9 @@ import type { OdooConnectionStatus, StartTraceCommand, TraceSummary } from "@/ap
 import {
   FIXTURE_NAMES,
   loadFixture,
+  loadOverridesFixture,
   loadRegistryFixture,
+  type OverridesFixture,
   type RegistryFixture,
 } from "@/datasource/fixtures/catalog";
 import type { CallOptions, DataSource, Trace } from "@/datasource/types";
@@ -101,6 +103,8 @@ export function createFixtureDataSource(options: FixtureDataSourceOptions = {}):
 
   let registry: Promise<RegistryFixture> | null = null;
   const loadRegistry = () => (registry ??= loadRegistryFixture());
+  let overrides: Promise<OverridesFixture> | null = null;
+  const loadOverrides = () => (overrides ??= loadOverridesFixture());
 
   async function find(traceId: string, call?: CallOptions): Promise<Trace> {
     await wait(delayMs, call?.signal);
@@ -157,6 +161,17 @@ export function createFixtureDataSource(options: FixtureDataSourceOptions = {}):
         summary: null,
         parameters: [],
       };
+    },
+
+    async listOverrides(model, method, call) {
+      await wait(delayMs, call?.signal);
+      const found = (await loadOverrides()).overrides[`${model}.${method}`];
+      if (found) return found;
+      throw new AppError(
+        "http",
+        `Overrides of ${model}.${method} are not in the fixtures: in fixture mode only the methods of the fixture traces have them.`,
+        { status: 404 },
+      );
     },
 
     async listModels(call) {

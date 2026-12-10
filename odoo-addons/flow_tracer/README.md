@@ -75,6 +75,7 @@ curl -X POST "$ODOO_URL/flow_tracer/v1/trace" \
 | `POST /flow_tracer/v1/status` | `{}` | `{"addon_version", "odoo_version", "enabled", "is_admin", "recorder_available"}` |
 | `POST /flow_tracer/v1/trace` | `trace_id` (UUID), `model`, `method`, `record_ids` (default `[]`), `context` (default `{}`), `kwargs` (default `{}`), `dry_run` (default `true`) | the trace ([format](../../docs/trace-format.md)) |
 | `POST /flow_tracer/v1/signature` | `model`, `method` | `{"model", "method", "model_level", "module", "summary", "parameters": [{"name", "kind", "required", "default", "annotation"}]}` |
+| `POST /flow_tracer/v1/overrides` | `model`, `method` | `{"model", "method", "implementations": [{"position", "module", "file", "line", "calls_super"}]}` |
 | `POST /flow_tracer/v1/models` | — | `{"models": [{"model", "description", "module", "modules", "abstract", "transient", "parents", "delegates", "field_count", "relations": [{"field", "type", "target"}]}]}` |
 | `POST /flow_tracer/v1/model` | `model` | `{"model", …, "fields": [{"name", "type", "string", "module", "target", "inverse", "required", "readonly", "stored", "compute", "related", "selection"}]}` |
 
@@ -96,8 +97,16 @@ as ids), and model-level (`@api.model`) methods without record ids.
 `/signature` tells which parameters a method takes before tracing it. When an override
 only passes `**kwargs` on (e.g. `sale`'s `message_post`), the parameters of the next
 implementations along the MRO are included, up to the first one without `**kwargs`. The
-`summary` is the first paragraph of the first docstring found along the MRO. Both routes
-need the server switch and the *Settings* group, like `/trace`.
+`summary` is the first paragraph of the first docstring found along the MRO.
+
+`/overrides` lists every class in the model's MRO that defines the method, most derived
+first, private methods included: the hook points of the UI. `position` is numbered like
+`mro_position` in a trace, `module` is `null` for Odoo core, and `file` is relative to the
+addon's directory (or to Odoo's source root), never the server's absolute path.
+`calls_super` is a heuristic: `super` appears in the method's code, the call may still be
+conditional.
+
+All three routes need the server switch and the *Settings* group, like `/trace`.
 
 ## How recording works
 

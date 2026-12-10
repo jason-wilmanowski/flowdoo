@@ -80,6 +80,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/odoo/overrides/{model}/{method}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the overrides of a method along the MRO
+         * @description Every class in the MRO of `model` that defines `method`, most derived first: the module, file and line, and whether it references `super()` (a heuristic). `position` uses the same numbering as `mro_position` in a trace. Private methods are included.
+         */
+        get: operations["list_overrides_odoo_overrides__model___method__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/odoo/status": {
         parameters: {
             query?: never;
@@ -197,6 +217,34 @@ export interface components {
         HealthResponse: {
             /** Status */
             status: string;
+        };
+        /**
+         * MethodImplementation
+         * @description One class in the MRO that defines the method: a place to hook in.
+         */
+        MethodImplementation: {
+            /** Calls Super */
+            calls_super: boolean | null;
+            /** File */
+            file: string | null;
+            /** Line */
+            line: number | null;
+            /** Module */
+            module: string | null;
+            /** Position */
+            position: number;
+        };
+        /**
+         * MethodOverrides
+         * @description Every implementation of a method along the MRO, most derived first.
+         */
+        MethodOverrides: {
+            /** Implementations */
+            implementations: components["schemas"]["MethodImplementation"][];
+            /** Method */
+            method: string;
+            /** Model */
+            model: string;
         };
         /**
          * ModelDetail
@@ -668,6 +716,83 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ModelDetail"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_overrides_odoo_overrides__model___method__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model: string;
+                method: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MethodOverrides"];
                 };
             };
             /** @description Bad Request */

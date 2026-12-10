@@ -141,3 +141,30 @@ class TestTraceEndpoint(HttpCase):
         self.assertEqual(self._signature(model="").status_code, 400)
         with patch.object(flags, "config", {}):
             self.assertEqual(self._signature().status_code, 403)
+
+    def _overrides(self, key=None, **body):
+        return self.url_open(
+            "/flow_tracer/v1/overrides",
+            json={"model": "res.partner", "method": "write", **body},
+            method="POST",
+            headers={
+                "Authorization": f"bearer {key or self.admin_key}",
+                "X-Odoo-Database": self.env.cr.dbname,
+            },
+        )
+
+    def test_overrides_endpoint(self):
+        response = self._overrides(method="_create_contact_parent_company")
+
+        self.assertEqual(response.status_code, 200, response.text)
+        body = response.json()
+        self.assertEqual(body["method"], "_create_contact_parent_company")
+        self.assertEqual(body["implementations"][0]["position"], 0)
+
+    def test_overrides_endpoint_access_and_errors(self):
+        self.assertEqual(self._overrides(key=self.user_key).status_code, 403)
+        self.assertEqual(self._overrides(method="no_such_method").status_code, 404)
+        self.assertEqual(self._overrides(model="no.such.model").status_code, 404)
+        self.assertEqual(self._overrides(model="").status_code, 400)
+        with patch.object(flags, "config", {}):
+            self.assertEqual(self._overrides().status_code, 403)

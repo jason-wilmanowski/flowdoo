@@ -1,4 +1,4 @@
-import type { ModelDetail, ModelSummary } from "@/api/types";
+import type { MethodOverrides, ModelDetail, ModelSummary } from "@/api/types";
 import type { TracePayload } from "@/generated/trace";
 
 /**
@@ -28,6 +28,18 @@ export interface RegistryFixture {
 export async function loadRegistryFixture(): Promise<RegistryFixture> {
   const module = await import("@shared/fixtures/registry-sale-stock-account.json?raw");
   return JSON.parse(module.default) as RegistryFixture;
+}
+
+/** The recorded overrides (shared/fixtures/overrides-*.json) of every method in the traces. */
+export interface OverridesFixture {
+  odoo_version: string;
+  /** "model.method" -> its implementations along the MRO */
+  overrides: Record<string, MethodOverrides>;
+}
+
+export async function loadOverridesFixture(): Promise<OverridesFixture> {
+  const module = await import("@shared/fixtures/overrides-sale-stock.json?raw");
+  return JSON.parse(module.default) as OverridesFixture;
 }
 
 export async function loadFixture(name: FixtureName): Promise<TracePayload> {

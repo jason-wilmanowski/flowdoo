@@ -252,6 +252,73 @@ describe("trace view", () => {
   });
 });
 
+describe("hook points", () => {
+  afterEach(() => {
+    localStorage.clear();
+  });
+
+  async function openHookPointsOfActionConfirm() {
+    const row = within(await tree())
+      .getAllByRole("treeitem")
+      .find((li) => li.textContent.includes("sale_stock → sale"));
+    await userEvent.click(row!);
+    await userEvent.click(within(details()).getByText("Hook points"));
+    return within(details()).findByRole("list", { name: "Hook points" });
+  }
+
+  it("lists every override with file and line and marks the ones that ran", async () => {
+    renderTrace(MEDIUM);
+    const list = await openHookPointsOfActionConfirm();
+
+    const items = within(list).getAllByRole("listitem");
+    expect(items.map((li) => li.textContent)).toEqual([
+      expect.stringMatching(
+        /^0sale_stocksale_stock\/models\/sale_order\.py:213calls super\(\)ran$/,
+      ),
+      expect.stringMatching(/^1salesale\/models\/sale_order\.py:1233no super\(\)ran$/),
+    ]);
+    expect(within(list).getAllByRole("button")[0]).toHaveAttribute("aria-current", "step");
+
+    await userEvent.click(within(list).getAllByRole("button")[1]!);
+    expect(screen.getByText("Step 8 of 10")).toBeInTheDocument();
+  });
+
+  it("shows overrides that did not run without a link to a step", async () => {
+    const createSource = () => {
+      const source = createFixtureDataSource({ delayMs: 0 });
+      return {
+        ...source,
+        listOverrides: async (model: string, method: string) => {
+          const real = await source.listOverrides(model, method);
+          const below = { ...real.implementations[0]!, position: 2, module: "sale_project" };
+          return { ...real, implementations: [...real.implementations, below] };
+        },
+      };
+    };
+    renderTrace(MEDIUM, createSource);
+    const list = await openHookPointsOfActionConfirm();
+
+    const items = within(list).getAllByRole("listitem");
+    expect(items[2]).toHaveTextContent(/sale_project.*not run$/);
+    expect(within(items[2]!).queryByRole("button")).toBeNull();
+  });
+
+  it("loads nothing while closed and says when the overrides cannot be loaded", async () => {
+    const listOverrides = vi.fn().mockRejectedValue(new Error("Odoo is down"));
+    const createSource = () => ({ ...createFixtureDataSource({ delayMs: 0 }), listOverrides });
+    renderTrace(MEDIUM, createSource);
+    await tree();
+    expect(listOverrides).not.toHaveBeenCalled();
+
+    await userEvent.click(within(details()).getByText("Hook points"));
+
+    expect(await within(details()).findByRole("alert")).toHaveTextContent(
+      "Could not load the overrides",
+    );
+    expect(listOverrides).toHaveBeenCalledWith("sale.order", "action_confirm", expect.anything());
+  });
+});
+
 describe("call search", () => {
   afterEach(() => {
     localStorage.clear();
