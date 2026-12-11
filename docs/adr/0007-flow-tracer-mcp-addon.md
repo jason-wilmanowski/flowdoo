@@ -42,3 +42,4 @@ MCP server.
   and the caller is the first frame outside the database layer.
 - The server is a tool for debugging complex flows, not for every task. The README says so.
 - The addon's tests run locally against Odoo, not in CI, like those of `flow_tracer`.
+  *Update 2026-12:* CI now runs the tests of both addons against Odoo 19.
