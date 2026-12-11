@@ -3,6 +3,8 @@
 import inspect
 import re
 
+from odoo.addons.flow_tracer.tracing import describe_overrides
+
 ADDON_PATH = re.compile(r"(?:/addons/|/mnt/[^/]+/)(.+)$")
 
 
@@ -12,36 +14,29 @@ def source_path(filename):
 
 
 def describe_method(env, model, method):
-    """Every implementation in the MRO that defines the method, most derived first."""
-    model_cls = type(env[model])
-    implementations = []
-    for cls in model_cls.__mro__:
-        function = vars(cls).get(method)
-        if function is None or not inspect.isfunction(inspect.unwrap(function)):
-            continue
-        code = inspect.unwrap(function).__code__
-        implementations.append(
-            {
-                "position": len(implementations),
-                "module": _module_of(cls),
-                "file": source_path(code.co_filename),
-                "line": code.co_firstlineno,
-                # Heuristic: the name appears in the code, the call may still be conditional.
-                "calls_super": "super" in code.co_names,
-            }
-        )
-    if not implementations:
-        raise AttributeError(f"The method '{model}.{method}' does not exist")
+    """Every implementation in the MRO that defines the method, most derived first.
+
+    The list comes from flow_tracer (the hook points of the UI), so positions match
+    ``mro_position`` in a trace; this adds the signature and whether the method is private.
+    """
+    answer = describe_overrides(env, model, method)
     function = inspect.unwrap(
-        next(c.__dict__[method] for c in model_cls.__mro__ if method in c.__dict__)
+        next(c.__dict__[method] for c in type(env[model]).__mro__ if method in c.__dict__)
     )
     return {
         "model": model,
         "method": method,
         "private": method.startswith("_"),
-        "signature": str(inspect.signature(function)),
-        "implementations": implementations,
+        "signature": _signature(function),
+        "implementations": answer["implementations"],
     }
+
+
+def _signature(function):
+    try:
+        return str(inspect.signature(function))
+    except (TypeError, ValueError):
+        return None  # not a function, e.g. a field of the same name
 
 
 def describe_field(env, model, field_name):
@@ -61,11 +56,6 @@ def describe_field(env, model, field_name):
         "depends_on": list(depends),
         "recomputes": sorted(_dependents(env, field))[:50],
     }
-
-
-def _module_of(cls):
-    found = re.match(r"odoo\.addons\.([^.]+)", cls.__module__)
-    return found.group(1) if found else cls.__module__
 
 
 def _dependents(env, field):
