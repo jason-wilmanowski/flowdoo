@@ -403,3 +403,7 @@ server is a second way in, for the moment you want an answer while you work:
 | Sensitive values | Masked in the recorder before they leave Odoo ([rules](docs/trace-format.md#sensitive-values)). Other trace values go to the model behind your client, so use a development database |
 | Credentials | Set in the git-ignored `mcp-server/.env`, or as environment variables in the MCP client's configuration. Use a dedicated development user and API key |
 | Timeout | Per run and configurable (default 30 s), with a clear message when exceeded. An abandoned HTTP call does not necessarily stop the run in Odoo |
+
+## License
+
+[MIT](LICENSE). Odoo itself is licensed separately (LGPL-3 for Community); Flowdoo ships no Odoo code.

@@ -21,5 +21,5 @@ the Settings (Administration) group.
     "data": [],
     "installable": True,
     "application": False,
-    "license": "LGPL-3",
+    "license": "MIT",
 }
