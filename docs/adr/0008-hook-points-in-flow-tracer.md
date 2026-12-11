@@ -28,6 +28,6 @@ looking for a place to hook in also needs the overrides that did not run, with f
 ## Consequences
 
 - `flow_tracer` grows by one small route; it still needs nothing beyond Odoo itself.
-- `flow_tracer_mcp` keeps its own `describe_method` for the MCP server. Both read the MRO the
-  same way; merging them is left for later.
+- `flow_tracer_mcp` builds its `describe_method` on this route's function and only adds the
+  signature, so the MCP server and the UI report the same overrides and positions.
 - The trace schema is unchanged.

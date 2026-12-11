@@ -25,10 +25,10 @@ left out on purpose is listed under [Known limits](#known-limits).
 
 | Part | State |
 |---|---|
-| Odoo recorder addon (`odoo-addons/flow_tracer`) | ✅ Recorder (`sys.monitoring`, [ADR 0001](docs/adr/0001-recorder-mechanism.md)), dry run, trace, signature and status endpoints, model registry for the overview |
-| Backend API (`backend/`) | ✅ Records traces through the addon, validates and stores them; connection check; model registry and method signatures |
+| Odoo recorder addon (`odoo-addons/flow_tracer`) | ✅ Recorder (`sys.monitoring`, [ADR 0001](docs/adr/0001-recorder-mechanism.md)), dry run, trace, signature, overrides and status endpoints, model registry for the overview |
+| Backend API (`backend/`) | ✅ Records traces through the addon, validates and stores them; connection check; model registry, method signatures and overrides |
 | Trace schema (`shared/schemas`) | ✅ v0.3.0 with generated types, hand-written and recorded fixtures ([format](docs/trace-format.md)) |
-| Frontend (`frontend/`) | ✅ Trace list, trace view with replay, start dialog, model overview, settings; fully usable on fixtures without backend and Odoo ([architecture](docs/frontend-architecture.md)) |
+| Frontend (`frontend/`) | ✅ Trace list, trace view with replay and hook points ([ADR 0008](docs/adr/0008-hook-points-in-flow-tracer.md)), start dialog, model overview, settings; fully usable on fixtures without backend and Odoo ([architecture](docs/frontend-architecture.md)) |
 | Addon for AI clients (`odoo-addons/flow_tracer_mcp`) | ✅ Optional: active overrides with file and line, field graphs, direct SQL writes ([ADR 0007](docs/adr/0007-flow-tracer-mcp-addon.md), [install](odoo-addons/flow_tracer_mcp/README.md)) |
 | MCP server (`mcp-server/`) | ✅ Six tools: dry runs, comparing two runs, where a value comes from, steps, overrides, fields ([setup](mcp-server/README.md)) |
 | Masking | ✅ Sensitive values are replaced before they leave Odoo ([rules](docs/trace-format.md#sensitive-values)) |
@@ -41,6 +41,7 @@ left out on purpose is listed under [Known limits](#known-limits).
 | Development databases only | Runs execute real business logic; use a neutralised database |
 | Masking checks names only | A secret inside a free text, such as a note, is not recognised; Odoo's own log is not touched |
 | Direct SQL is a heuristic | `flow_tracer_mcp` sees writes through `Cursor.execute` only |
+| `super()` in hook points is a heuristic | It shows whether `super` appears in an override's code; the call may still be conditional |
 | Benefit of the MCP server | In benchmarks it helped on hard problems across many modules, not on easy tasks, where it costs tokens. Load it for debugging complex flows |
 
 ## How it works
